@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeTails - Register</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Satisfy&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBrownDark: '#5F4A37',
+            brandBrown: '#9B785C',
+            brandBeige: '#EEDDC1',
+            brandPinkLight: '#F0C4C3',
+            brandPink: '#E08C99',
+            brandRose: '#AB6E6B'
+          },
+          fontFamily: {
+            brand: ['Poppins', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'],
+            logo: ['Satisfy', 'cursive'],
+            inter: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center no-bg font-brand text-brandBrownDark">
+  <main class="flex-grow flex items-center justify-center">
+    <section class="login-box bg-white/90 backdrop-blur-md shadow-lg rounded-3xl p-4 md:p-5 w-[320px] md:w-[360px] text-center">
+      <a href="index.html" class="mx-auto mb-3 inline-flex items-center justify-center h-14 w-14 rounded-full bg-brandBeige shadow ring-1 ring-brandBrown/10 overflow-hidden">
+        <img src="Yellow Paw Animal & Pets Logo-4.png" alt="HomeTails logo" class="h-10 w-10 object-contain rounded-full" />
+      </a>
+    
+      <h2 class="text-2xl font-extrabold text-brandBrownDark mb-3">Create Account</h2>
+    
+      <form id="registerForm" class="flex flex-col gap-2 text-left">
+        <label class="text-xs mb-0.1">Full Name</label>
+        <input type="text" name="name" placeholder="Enter your full name" class="w-full p-2 rounded-lg bg-white/90 text-brandBrownDark placeholder-brandBrown focus:outline-none focus:ring-2 focus:ring-brandPink" required>
+    
+        <label class="text-xs mb-0.1">Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" class="w-full p-2 rounded-lg bg-white/90 text-brandBrownDark placeholder-brandBrown focus:outline-none focus:ring-2 focus:ring-brandPink" required>
+    
+        <label class="text-xs mb-0.1">Password</label>
+        <input type="password" name="password" placeholder="Enter password" class="w-full p-2 rounded-lg bg-white/90 text-brandBrownDark placeholder-brandBrown focus:outline-none focus:ring-2 focus:ring-brandPink" required>
+    
+        <label class="text-xs mb-0.1">Confirm Password</label>
+        <input type="password" name="confirm_password" placeholder="Confirm password" class="w-full p-2 rounded-lg bg-white/90 text-brandBrownDark placeholder-brandBrown focus:outline-none focus:ring-2 focus:ring-brandPink" required>
+    
+        <button type="submit" class="mt-2 py-2 bg-brandPink text-white font-semibold rounded-lg hover:bg-brandPinkLight transition">Register</button>
+      </form>
+    
+      <p id="message" class="mt-2 text-green-400 font-semibold hidden text-center">Account created successfully!</p>
+    
+      <p class="mt-2 text-sm text-brandBrownDark text-center">
+        Already have an account? 
+        <a href="index.html" class="text-brandPink font-semibold hover:underline">Login here</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const password = form.password.value;
+      const confirm = form.confirm_password.value;
+
+      if(password !== confirm){
+        alert("Passwords do not match!");
+        return;
+      }
+
+      // Store in localStorage
+      let users = JSON.parse(localStorage.getItem('hometails_users') || '[]');
+      users.push({ name, email, password });
+      localStorage.setItem('hometails_users', JSON.stringify(users));
+
+      form.reset();
+      message.classList.remove('hidden');
+
+      // Redirect to login after 2 seconds
+      setTimeout(() => {
+        message.classList.add('hidden');
+        window.location.href = 'index.html';
+      }, 2000);
+    });
+  </script>
+  <footer class="bg-brandBrownDark text-white w-full py-6 mt-auto">
+    <div class="max-w-6xl mx-auto text-center text-sm text-white/80">
+      &copy; 2025 HomeTails. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

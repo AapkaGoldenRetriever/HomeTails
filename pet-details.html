@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeTails - Pet <Details></Details></title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Satisfy&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBrownDark: '#5F4A37',
+            brandBrown: '#9B785C',
+            brandBeige: '#EEDDC1',
+            brandPinkLight: '#F0C4C3',
+            brandPink: '#E08C99',
+            brandRose: '#AB6E6B'
+          },
+          fontFamily: {
+            brand: ['Poppins', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'],
+            logo: ['Satisfy', 'cursive'],
+            inter: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col no-bg font-brand text-brandBrownDark">
+
+  <nav class="fixed top-0 left-0 z-[1000] w-full flex items-center px-6 py-4 bg-white/80 backdrop-blur-md shadow-md border-b border-brandBrown/30">
+   <!-- Logo -->
+<a href="index.html" class="logo flex items-center gap-2">
+  <span class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-brandBeige shadow ring-1 ring-brandBrown/10 overflow-hidden">
+    <img src="Yellow Paw Animal & Pets Logo-4.png" alt="HomeTails logo" class="h-8 w-8 object-contain rounded-full" />
+  </span>
+  <span class="text-[26px] leading-none font-logo text-neutral-900">HomeTails</span>
+</a>
+    <!-- Menu -->
+    <ul class="flex gap-6 ml-auto">
+      <li><a class="px-2 py-1 text-[16px] font-medium text-neutral-800 hover:text-brandPink transition" href="index.html">Home</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium text-brandPink transition" href="pets.html">Our Pets</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium text-neutral-800 hover:text-brandPink transition" href="stories.html">Adoption Stories</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium text-neutral-800 hover:text-brandPink transition" href="advice.html">Pet Advice</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium text-neutral-800 hover:text-brandPink transition" href="about.html">About Us</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium text-neutral-800 hover:text-brandPink transition" href="contact.html">Contact Us</a></li>
+    </ul>
+  
+    <!-- Favorites -->
+    <a class="ml-4 px-2 py-1 text-[18px] font-medium hover:text-brandPink transition" href="favorites.html" aria-label="Favorites">❤</a>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow mt-[100px] px-[8%] pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      
+      <!-- Pet Image -->
+      <div class="flex justify-center lg:justify-start">
+        <div class="relative">
+          <img id="petImage" src="dog1.png" alt="Pet Image" class="w-80 md:w-96 h-[480px] md:h-[540px] object-cover rounded-3xl shadow-lg">
+          <button id="favoriteBtn" class="absolute top-4 right-4 h-10 w-10 rounded-full bg-white/80 flex items-center justify-center text-brandBrownDark hover:text-red-500 transition">❤</button>
+        </div>
+      </div>
+
+      <!-- Pet Details -->
+      <div class="bg-white p-8 rounded-3xl shadow-lg space-y-6">
+        <h1 id="petName" class="text-4xl font-extrabold">Pet Name</h1>
+        <p class="text-lg leading-relaxed whitespace-pre-line" id="petDesc">
+          Pet description goes here...
+        </p>
+
+        <div class="text-brandBrown font-medium space-y-2">
+          <div><strong>Age:</strong> <span id="petAge">—</span></div>
+          <div><strong>Status:</strong> <span id="petStatus">—</span></div>
+          <div><strong>City:</strong> <span id="petCity">—</span></div>
+          <div><strong>Phone:</strong> <a id="petPhone" href="#" class="underline hover:text-brandPink">—</a></div>
+        </div>
+
+        <button id="adoptBtn" class="px-6 py-3 bg-brandPink text-white rounded-xl shadow hover:bg-brandPinkLight transition">Adopt Me</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // Pet Data
+    const PETS = {
+      milo:  { name: 'Milo', type: 'Dog', age: '4 years', status: 'Yet to be Adopted', city: 'Mumbai', phone: '+91 98765 43210', desc: 'Milo is a 4-year-old Indie dog. She is yet to be adopted. She has a wonderful nature and is shy at first but really friendly.\nNeeds to be trained and groomed. She can adjust to any environment.\nShe needs a loving family. Help Milo find a forever home.', image: 'dog1.png' },
+      buddy: { name: 'Buddy', type: 'Dog', age: '2 years', status: 'Yet to be Adopted', city: 'Delhi', phone: '+91 98765 43211', desc: 'Playful and vaccinated, great companion.', image: 'dog2.png' },
+      daisy: { name: 'Daisy', type: 'Dog', age: '4 years', status: 'Yet to be Adopted', city: 'Delhi', phone: '+91 98765 43212', desc: 'Shy at first but friendly. Needs training and grooming. Can adjust to any environment. Needs a loving family.', image: 'cat1.png' },
+      luna:  { name: 'Luna', type: 'Dog', age: '3 years', status: 'Yet to be Adopted', city: 'Bengaluru', phone: '+91 98765 43213', desc: 'Sweet dog, good with kids.', image: 'dog3.png' },
+      rocky: { name: 'Rocky', type: 'Dog', age: '5 years', status: 'Yet to be Adopted', city: 'Pune', phone: '+91 98765 43214', desc: 'Energetic and loyal companion who loves walks.', image: 'dog8.png' },
+      max:   { name: 'Max', type: 'Dog', age: '1 year', status: 'Yet to be Adopted', city: 'Chennai', phone: '+91 98765 43215', desc: 'Playful pup, vaccinated and eager to learn.', image: 'dog9.png' },
+      bella: { name: 'Bella', type: 'Cat', age: '2 years', status: 'Yet to be Adopted', city: 'Kolkata', phone: '+91 98765 43216', desc: 'Gentle cuddler who enjoys calm spaces and naps.', image: 'cat4.jpg' }
+    };
+
+    // Get pet slug from URL
+    const params = new URLSearchParams(window.location.search);
+    const petSlug = params.get('pet') || 'milo';
+    const pet = PETS[petSlug];
+
+    // Update page
+    document.getElementById('petName').textContent = pet.name;
+    document.getElementById('petAge').textContent = pet.age;
+    document.getElementById('petStatus').textContent = pet.status;
+    document.getElementById('petCity').textContent = pet.city;
+    document.getElementById('petPhone').href = `tel:${pet.phone}`;
+    document.getElementById('petPhone').textContent = pet.phone;
+    document.getElementById('petDesc').textContent = pet.desc;
+
+    const imgEl = document.getElementById('petImage');
+    imgEl.src = pet.image;
+    imgEl.alt = pet.name;
+
+    // Favorite toggle wired to shared storage
+    const FAV_KEY = 'hometails:favorites';
+    const favoriteBtn = document.getElementById('favoriteBtn');
+    const favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
+    function saveFavs(){ localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); }
+    function updateFavBtn(){
+      const active = favs.has(petSlug);
+      favoriteBtn.textContent = active ? '❤' : '♥';
+      favoriteBtn.classList.toggle('text-white', active);
+      favoriteBtn.classList.toggle('bg-brandPink', active);
+      favoriteBtn.classList.toggle('text-brandBrownDark', !active);
+      favoriteBtn.classList.toggle('bg-white/80', !active);
+    }
+    updateFavBtn();
+    favoriteBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      favs.has(petSlug) ? favs.delete(petSlug) : favs.add(petSlug);
+      saveFavs();
+      updateFavBtn();
+    });
+  </script>
+<!-- Footer -->
+<footer class="bg-brandBrownDark text-white">
+  <div class="max-w-6xl mx-auto px-6 py-6 text-center">
+    <!-- Logo -->
+    <div class="mb-2">
+      <img src="Yellow Paw Animal & Pets Logo-4.png" alt="HomeTails logo" class="h-10 w-10 mx-auto object-contain rounded-full">
+    </div>
+
+    <!-- Contact Info -->
+    <p class="mb-2 text-white/80 text-sm">
+      Email: <a href="mailto:info@hometails.com" class="underline hover:text-brandPink">info@hometails.com</a> | Phone: +91 12345 67890
+    </p>
+
+    <!-- Social Links -->
+    <div class="flex justify-center gap-6 mt-2 text-sm">
+      <a href="#" class="hover:text-brandPink transition">Facebook</a>
+      <a href="#" class="hover:text-brandPink transition">Instagram</a>
+      <a href="#" class="hover:text-brandPink transition">Twitter</a>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-4 border-t border-white/20 pt-2 text-xs text-white/70">
+      &copy; 2025 HomeTails. All rights reserved.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeTails - Pet Advice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Satisfy&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBrownDark: '#5F4A37',
+            brandBrown: '#9B785C',
+            brandBeige: '#EEDDC1',
+            brandPinkLight: '#F0C4C3',
+            brandPink: '#E08C99',
+            brandRose: '#AB6E6B'
+          },
+          fontFamily: {
+            brand: ['Poppins', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial'],
+            logo: ['Satisfy', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-brand bg-brandPinkLight text-neutral-800 min-h-screen">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 z-[1000] w-full flex items-center px-6 py-4 bg-white/80 backdrop-blur-md shadow-md border-b border-brandBrown/30">
+    <a href="index.html" class="logo flex items-center gap-2">
+      <span class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-brandBeige shadow ring-1 ring-brandBrown/10 overflow-hidden">
+        <img src="Yellow Paw Animal & Pets Logo-4.png" alt="HomeTails logo" class="h-8 w-8 object-contain rounded-full" />
+      </span>
+      <span class="text-[26px] leading-none font-logo text-neutral-900">HomeTails</span>
+    </a>
+    <ul class="flex gap-6 ml-auto">
+      <li><a class="px-2 py-1 text-[16px] font-medium hover:text-brandPink transition" href="index.html">Home</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium hover:text-brandPink transition" href="pets.html">Our Pets</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium hover:text-brandPink transition" href="stories.html">Adoption Stories</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium text-brandPink transition" href="advice.html">Pet Advice</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium hover:text-brandPink transition" href="about.html">About Us</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium hover:text-brandPink transition" href="contact.html">Contact Us</a></li>
+    </ul>
+    <a class="ml-4 px-2 py-1 text-[18px] font-medium hover:text-brandPink transition" href="favorites.html" aria-label="Favorites">❤</a>
+  </nav>
+
+  <!-- Header -->
+  <header class="text-center pt-[6rem] pb-8">
+    <h1 class="text-3xl md:text-4xl font-extrabold text-brandBrownDark drop-shadow-md">Pet Advice & Training</h1>
+    <p class="text-md md:text-lg text-brandBrown/90 mt-2">Helpful guides, expert tips, and training resources for happy pets</p>
+  </header>
+
+  <!-- Advice Cards Grid -->
+  <main class="px-4 md:px-10 pb-20">
+    <section id="adviceGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+      <!-- Cards injected by JS -->
+    </section>
+
+    <!-- Empty State -->
+    <p id="emptyState" class="hidden text-brandBrown mt-6 text-center">No advice articles yet. Check back later!</p>
+
+    <!-- More Coming Soon -->
+    <p id="comingSoon" class="mt-6 text-brandBrown text-center hidden">More advice articles coming soon! 🐾</p>
+  </main>
+
+ <script>
+fetch('advice.json')
+  .then(response => response.json())
+  .then(data => {
+    const grid = document.getElementById('adviceGrid');
+    const comingSoon = document.getElementById('comingSoon');
+    const emptyState = document.getElementById('emptyState');
+
+    if (!data.length) {
+      emptyState.classList.remove('hidden');
+      return;
+    }
+
+    grid.innerHTML = data.map(item => `
+      <div class="break-inside-avoid bg-white rounded-2xl shadow hover:shadow-lg overflow-hidden transition cursor-pointer">
+        <a href="${item.link}" target="_blank" class="block w-full">
+          <img src="${item.image}" alt="${item.title}" class="w-full rounded-t-2xl object-cover" />
+        </a>
+        <div class="p-4">
+          <h3 class="text-lg font-semibold text-brandBrownDark mb-2">${item.title}</h3>
+          <p class="text-brandBrown text-sm mb-4">${item.snippet}</p>
+          <a href="${item.link}" target="_blank" class="inline-block px-4 py-2 bg-brandPink text-white rounded-full hover:bg-brandPinkLight transition">Read More</a>
+        </div>
+      </div>
+    `).join('');
+
+    // Show "Coming soon" message if fewer than 3
+    if (data.length < 3) {
+      comingSoon.classList.remove('hidden');
+    }
+  })
+  .catch(err => {
+    console.error('Error loading advice:', err);
+    document.getElementById('emptyState').classList.remove('hidden');
+  });
+</script>
+
+<!-- Footer -->
+<footer class="bg-brandBrownDark text-white">
+  <div class="max-w-6xl mx-auto px-6 py-6 text-center">
+    <!-- Logo -->
+    <div class="mb-2">
+      <img src="Yellow Paw Animal & Pets Logo-4.png" alt="HomeTails logo" class="h-10 w-10 mx-auto object-contain rounded-full">
+    </div>
+
+    <!-- Contact Info -->
+    <p class="mb-2 text-white/80 text-sm">
+      Email: <a href="mailto:info@hometails.com" class="underline hover:text-brandPink">info@hometails.com</a> | Phone: +91 12345 67890
+    </p>
+
+    <!-- Social Links -->
+    <div class="flex justify-center gap-6 mt-2 text-sm">
+      <a href="#" class="hover:text-brandPink transition">Facebook</a>
+      <a href="#" class="hover:text-brandPink transition">Instagram</a>
+      <a href="#" class="hover:text-brandPink transition">Twitter</a>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-4 border-t border-white/20 pt-2 text-xs text-white/70">
+      &copy; 2025 HomeTails. All rights reserved.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

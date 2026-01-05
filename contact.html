@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeTails - Contact Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Satisfy&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBrownDark: '#5F4A37',
+            brandBrown: '#9B785C',
+            brandBeige: '#EEDDC1',
+            brandPinkLight: '#F0C4C3',
+            brandPink: '#E08C99',
+            brandRose: '#AB6E6B'
+          },
+          fontFamily: {
+            brand: ['Poppins', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial'],
+            logo: ['Satisfy', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-brand bg-brandPinkLight text-neutral-800 min-h-screen">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 z-[1000] w-full flex items-center px-6 py-4 bg-white/80 backdrop-blur-md shadow-md border-b border-brandBrown/30">
+    <a href="index.html" class="logo flex items-center gap-2">
+      <span class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-brandBeige shadow ring-1 ring-brandBrown/10 overflow-hidden">
+        <img src="Yellow Paw Animal & Pets Logo-4.png" alt="HomeTails logo" class="h-8 w-8 object-contain rounded-full" />
+      </span>
+      <span class="text-[26px] leading-none font-logo text-neutral-900">HomeTails</span>
+    </a>
+    <ul class="flex gap-6 ml-auto">
+      <li><a class="px-2 py-1 text-[16px] font-medium hover:text-brandPink transition" href="index.html">Home</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium hover:text-brandPink transition" href="pets.html">Our Pets</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium hover:text-brandPink transition" href="stories.html">Adoption Stories</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium hover:text-brandPink transition" href="advice.html">Pet Advice</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium hover:text-brandPink transition" href="about.html">About Us</a></li>
+      <li><a class="px-2 py-1 text-[16px] font-medium text-brandPink transition" href="contact.html">Contact Us</a></li>
+    </ul>
+    <a class="ml-4 px-2 py-1 text-[18px] font-medium hover:text-brandPink transition" href="favorites.html" aria-label="Favorites">❤</a>
+  </nav>
+
+  <!-- Header -->
+  <header class="text-center pt-[8rem] pb-8">
+    <h1 class="text-3xl md:text-4xl font-extrabold text-brandBrownDark drop-shadow-md">Contact Us</h1>
+    <p class="text-md md:text-lg text-brandBrown/90 mt-2">
+      Reach out to us for inquiries, pet adoptions, or volunteering opportunities!
+    </p>
+  </header>
+
+  <!-- Contact Form -->
+  <main class="px-4 md:px-10 pb-20 max-w-3xl mx-auto">
+    <form id="contactForm" class="bg-white rounded-2xl shadow p-8 flex flex-col gap-4">
+      <label class="text-sm font-medium">Full Name</label>
+      <input type="text" name="name" placeholder="Your full name" class="w-full p-3 rounded-lg border border-brandBrown/30 focus:outline-none focus:ring-2 focus:ring-brandPink" required>
+
+      <label class="text-sm font-medium">Email Address</label>
+      <input type="email" name="email" placeholder="Your email address" class="w-full p-3 rounded-lg border border-brandBrown/30 focus:outline-none focus:ring-2 focus:ring-brandPink" required>
+
+      <label class="text-sm font-medium">Message</label>
+      <textarea name="message" placeholder="Write your message..." rows="5" class="w-full p-3 rounded-lg border border-brandBrown/30 focus:outline-none focus:ring-2 focus:ring-brandPink" required></textarea>
+
+      <button type="submit" class="mt-4 py-3 bg-brandPink text-white font-semibold rounded-xl hover:bg-brandPinkLight transition">Send Message</button>
+
+      <p id="successMessage" class="mt-4 text-green-600 font-semibold hidden text-center">Your message has been sent!</p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // You could also integrate email API here
+      form.reset();
+      successMessage.classList.remove('hidden');
+
+      setTimeout(() => {
+        successMessage.classList.add('hidden');
+      }, 3000);
+    });
+  </script>
+<!-- Footer -->
+<footer class="bg-brandBrownDark text-white">
+    <div class="max-w-6xl mx-auto px-6 py-6 text-center">
+      <!-- Logo -->
+      <div class="mb-2">
+        <img src="Yellow Paw Animal & Pets Logo-4.png" alt="HomeTails logo" class="h-10 w-10 mx-auto object-contain rounded-full">
+      </div>
+  
+      <!-- Contact Info -->
+      <p class="mb-2 text-white/80 text-sm">
+        Email: <a href="mailto:info@hometails.com" class="underline hover:text-brandPink">info@hometails.com</a> | Phone: +91 12345 67890
+      </p>
+  
+      <!-- Social Links -->
+      <div class="flex justify-center gap-6 mt-2 text-sm">
+        <a href="#" class="hover:text-brandPink transition">Facebook</a>
+        <a href="#" class="hover:text-brandPink transition">Instagram</a>
+        <a href="#" class="hover:text-brandPink transition">Twitter</a>
+      </div>
+  
+      <!-- Bottom Bar -->
+      <div class="mt-4 border-t border-white/20 pt-2 text-xs text-white/70">
+        &copy; 2025 HomeTails. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

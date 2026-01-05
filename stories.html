@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeTails - Adoption Stories</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Satisfy&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBrownDark: '#5F4A37',
+            brandBrown: '#9B785C',
+            brandBeige: '#EEDDC1',
+            brandPinkLight: '#F0C4C3',
+            brandPink: '#E08C99',
+            brandRose: '#AB6E6B'
+          },
+          fontFamily: {
+            brand: ['Poppins', 'sans-serif'],
+            logo: ['Satisfy', 'cursive'],
+            inter: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+
+</script>
+<body class="text-neutral-800 bg-[#FFFDF9]">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 z-[1000] w-full flex items-center px-6 py-4 bg-white/80 backdrop-blur-md shadow-md border-b border-brandBrown/30">
+    <a href="index.html" class="flex items-center gap-2">
+      <img src="Yellow Paw Animal & Pets Logo-4.png" alt="Logo" class="h-10 w-10 rounded-full">
+      <span class="text-[26px] font-logo text-neutral-900">HomeTails</span>
+    </a>
+
+    <ul class="flex gap-6 ml-auto text-[16px] font-medium">
+      <li><a href="index.html" class="hover:text-brandPink">Home</a></li>
+      <li><a href="pets.html" class="hover:text-brandPink">Our Pets</a></li>
+      <li><a href="stories.html" class="text-brandPink">Adoption Stories</a></li>
+      <li><a href="advice.html" class="hover:text-brandPink">Pet Advice</a></li>
+      <li><a href="about.html" class="hover:text-brandPink">About Us</a></li>
+      <li><a href="contact.html" class="hover:text-brandPink">Contact Us</a></li>
+    </ul>
+
+    <a href="favorites.html" class="ml-4 text-[18px] hover:text-brandPink">❤</a>
+  </nav>
+
+  <!-- Main Section -->
+  <main class="mt-[100px] px-[8%] pb-16">
+    <section class="text-center my-12">
+      <h2 class="text-3xl font-extrabold text-brandBrownDark mb-4">We've supported over 18,000 animals</h2>
+      <p class="text-brandBrown text-lg">Every adoption is a story of love and hope. Meet some of our furry friends who have found their forever homes.</p>
+    </section>
+
+    <!-- Featured Story -->
+    <section class="max-w-5xl mx-auto my-12">
+      <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition overflow-hidden flex flex-col md:flex-row gap-6">
+        <div class="md:w-1/2 flex-shrink-0">
+          <img src="dog4.jpg" alt="Ruby" class="w-full h-full object-cover rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none">
+        </div>
+        <div class="p-6 md:w-1/2 flex flex-col justify-center">
+          <h3 class="text-2xl font-bold text-brandBrownDark mb-4 text-center md:text-left">Ruby’s Journey:</h3>
+          <p class="text-brandBrown leading-relaxed text-center md:text-left">
+            Ruby was shy and scared when she first arrived at our shelter. She was timid around humans and hesitant to interact due to her past experiences. Her first few days were challenging, but with gentle care, patience, and consistent socialization, Ruby gradually started showing her playful and affectionate side. Eventually, Ruby was adopted by a loving family who provided her with the care and attention she needed. Today, she is a happy, energetic, and loyal companion.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  <section id="storiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brandBrownDark text-white mt-12">
+    <div class="max-w-6xl mx-auto px-6 py-10 text-center">
+      <img src="Yellow Paw Animal & Pets Logo-4.png" alt="Logo" class="h-12 w-12 mx-auto rounded-full mb-3">
+      <p>Email: <a href="mailto:info@hometails.com" class="underline hover:text-brandPink">info@hometails.com</a></p>
+      <p>Phone: +91 12345 67890</p>
+      <div class="flex justify-center gap-6 mt-4">
+        <a href="#" class="hover:text-brandPink">Facebook</a>
+        <a href="#" class="hover:text-brandPink">Instagram</a>
+        <a href="#" class="hover:text-brandPink">Twitter</a>
+      </div>
+      <div class="mt-6 border-t border-white/20 pt-4 text-sm text-white/70">
+        © 2025 HomeTails. All rights reserved.
+      </div>
+    </div>
+  </footer>
+<script>
+fetch('stories.json')
+  .then(response => response.json())
+  .then(stories => {
+    const grid = document.getElementById('storiesGrid');
+    grid.innerHTML = stories.map(story => `
+      <div class="bg-white rounded-2xl shadow hover:shadow-lg overflow-hidden transition">
+        <img src="${story.image}" alt="${story.pet}" class="w-full h-60 object-cover rounded-t-2xl" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold text-brandBrownDark mb-2">${story.title}</h3>
+          <p class="text-brandBrown text-sm mb-3">${story.snippet}</p>
+          <a href="${story.link}" class="inline-block px-4 py-2 bg-brandPink text-white rounded-full hover:bg-brandPinkLight transition">Read More</a>
+        </div>
+      </div>
+    `).join('');
+  })
+  .catch(err => console.error('Error loading stories:', err));
+</script>
+
+</body>
+</html>

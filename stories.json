@@ -1,0 +1,23 @@
+[
+  {
+    "pet": "Coco",
+    "image": "cat2.jpg",
+    "title": "Coco Finds a New Home",
+    "snippet": "Coco was rescued from the streets and now lives happily with her family.",
+    "link": "#"
+  },
+  {
+    "pet": "Teddy",
+    "image": "dog5.jpg",
+    "title": "Teddy Becomes a Best Friend",
+    "snippet": "Teddy was full of energy and quickly bonded with his new family.",
+    "link": "#"
+  },
+  {
+    "pet": "Milo",
+    "image": "dog1.png",
+    "title": "Milo’s Journey to Happiness",
+    "snippet": "Milo’s adoption story is proof that love changes everything.",
+    "link": "#"
+  }
+]

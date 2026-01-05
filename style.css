@@ -1,0 +1,174 @@
+/* Reset some default margins */
+body, h1, h2, p {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Background image (moved to ::before so content stays sharp) */
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('bgdog.jpg') no-repeat center center/cover;
+  filter: blur(8px);
+  transform: scale(1.05);
+  z-index: -1;
+}
+
+/* Disable background image and use solid color for pages that opt out */
+body.no-bg::before {
+  display: none;
+}
+
+body.no-bg {
+  background-color: #F0C4C3; /* palette pink light */
+}
+
+/* NAVIGATION BAR */
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between; /* logo left, links right */
+  align-items: center;
+  padding: 15px 8px;
+  background: rgba(255, 255, 255, 0.7);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  backdrop-filter: blur(6px);
+}
+
+nav .logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ff4081;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin: 0 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 5px 8px; /* REDUCED horizontal padding for less space */
+  transition: color 0.3s, transform 0.2s;
+}
+
+nav ul li a:hover {
+  color: #ff4081;
+  transform: scale(1.05);
+}
+
+/* HERO SECTION */
+.hero {
+  margin-top: 100px; /* to avoid navbar overlap */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10%;
+  height: calc(100vh - 100px);
+  color: #333;
+}
+
+/* Hero text */
+.hero-text {
+  max-width: 50%;
+}
+
+.hero-text h1 {
+  font-size: 38px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #efa6a6;
+  font-style: italic;
+}
+
+.hero-text p {
+  font-size: 18px;
+  color: #efa6a6;
+  font-style: italic;
+}
+
+/* LOGIN BOX */
+.login-box {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 12px;
+  width: 280px;
+  text-align: center;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  color: #ff4081;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  background: #ff4081;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.btn:hover {
+  background: #e73370;
+}
+
+.btn-outline {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ff4081;
+  background: none;
+  color: #ff4081;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.btn-outline:hover {
+  background: #ff4081;
+  color: white;
+}
+
+#petDesc {
+  font-size: 18px;
+  line-height: 1.8;
+  white-space: pre-line;
+}

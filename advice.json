@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Dog Training Basics",
+    "image": "dog3.png",
+    "snippet": "Start training early using positive reinforcement and consistency. Always reward good behavior.",
+    "link": "#"
+  },
+  {
+    "title": "How to Care for Cats",
+    "image": "cat3.jpg",
+    "snippet": "Cats need proper nutrition, a cozy environment, and regular vet checkups to stay healthy and happy.",
+    "link": "#"
+  },
+  {
+    "title": "Healthy Diet for Pets",
+    "image": "dog6.png",
+    "snippet": "A balanced diet with enough protein, water, and exercise keeps your pet strong and active.",
+    "link": "#"
+  },
+  {
+    "title": "Pet Grooming Tips",
+    "image": "dog4.jpg",
+    "snippet": "Brush your pet regularly to prevent tangles and maintain a healthy, shiny coat.",
+    "link":"#"
+  }
+]
