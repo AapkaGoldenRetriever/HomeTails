@@ -1,3 +1,5 @@
+# Hometails -
+it is a website designed to adpot and gain information about pets  using html, css, javascript
 # HomeTails Backend
 
 Simple FastAPI backend with SQLite + SQLAlchemy.
