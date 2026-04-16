@@ -1,31 +1,40 @@
-# Hometails -
-it is a website designed to adpot and gain information about pets  using html, css, javascript
-# HomeTails Backend
+# HomeTails
 
-Simple FastAPI backend with SQLite + SQLAlchemy.
+A pet adoption website to browse, save, and adopt pets.
+
+## Tech Stack
+
+- **Frontend**: HTML, CSS, JavaScript, Tailwind CSS
+- **Backend**: Node.js, Express.js
+- **Database**: MongoDB (Mongoose)
 
 ## Setup
 
 ```bash
-# From project root
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn backend:app --reload
+cd backend
+npm install
+npm run dev
 ```
 
-- API runs at http://127.0.0.1:8000
-- Interactive docs: http://127.0.0.1:8000/docs
+API runs at `http://localhost:3000`
 
-## Endpoints
+## Pages
 
-- GET `/pets` — list pets (optional `?type=Dog|Cat`)
-- GET `/pets/{slug}` — get one pet
-- POST `/favorites` — body `{ pet_slug, user_id? }`
-- GET `/favorites` — list favorite pets for `user_id` (default `guest`)
-- POST `/applications` — body `{ pet_slug, name, email, city, message? }`
+- `/` - Home page
+- `/pets` - Browse all pets
+- `/pet-details/:id` - Pet details
+- `/stories` - Adoption success stories
+- `/advice` - Pet care advice
+- `/about` - About the team
+- `/contact` - Contact us
+- `/favorites` - Saved pets
+- `/register` - Register to adopt
 
-## Notes
+## API Endpoints
 
-- DB file: `hometails.db` (auto-created). Seed pets are inserted on first run.
-- CORS is enabled for all origins to allow the static pages to call the API during development.
-
+- `GET /api/pets` - List all pets
+- `GET /api/pets/:id` - Get pet by ID
+- `POST /api/favorites` - Add pet to favorites
+- `GET /api/favorites` - Get favorites
+- `DELETE /api/favorites/:id` - Remove from favorites
+- `POST /api/adopt` - Submit adoption application
