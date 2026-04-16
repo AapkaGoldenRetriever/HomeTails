@@ -4,6 +4,7 @@
     "image": "cat2.jpg",
     "title": "Coco Finds a New Home",
     "snippet": "Coco was rescued from the streets and now lives happily with her family.",
+    "story": "Coco was found wandering the streets, thin and scared. After months of rehabilitation at our shelter, she transformed into a confident and playful cat. She was adopted by a lovely family who fell in love with her gentle nature. Today, Coco enjoys sunny windowsills and cozy naps on the couch.",
     "link": "#"
   },
   {
@@ -11,13 +12,39 @@
     "image": "dog5.jpg",
     "title": "Teddy Becomes a Best Friend",
     "snippet": "Teddy was full of energy and quickly bonded with his new family.",
+    "story": "Teddy came to us as a stray, full of energy but lacking direction. His new family discovered his love for hiking and outdoor adventures. He's now the happiest dog at the dog park, always ready to make new friends.",
     "link": "#"
   },
   {
     "pet": "Milo",
     "image": "dog1.png",
-    "title": "Milo’s Journey to Happiness",
-    "snippet": "Milo’s adoption story is proof that love changes everything.",
+    "title": "Milo's Journey to Happiness",
+    "snippet": "Milo's adoption story is proof that love changes everything.",
+    "story": "Milo spent two years in our shelter, waiting for the perfect family. When a retired couple visited, it was love at first sight. Milo has since become their constant companion, bringing joy and purpose to their daily walks.",
+    "link": "#"
+  },
+  {
+    "pet": "Luna",
+    "image": "cat1.png",
+    "title": "Luna's Second Chance",
+    "snippet": "Luna was surrendered and found her forever home.",
+    "story": "Luna was surrendered when her previous owners moved abroad. Despite the transition, she adapted quickly to her new home with a young couple. She's now known for her playful antics and love of feather toys.",
+    "link": "#"
+  },
+  {
+    "pet": "Max",
+    "image": "dog2.png",
+    "title": "Max Finds His Pack",
+    "snippet": "Max went from shy rescue to beloved family member.",
+    "story": "Max was rescued from a neglectful situation and was extremely timid. With patient training and lots of love, he blossomed into a loyal and protective companion for a family with children.",
+    "link": "#"
+  },
+  {
+    "pet": "Bella",
+    "image": "dog6.png",
+    "title": "Bella's Adventure Begins",
+    "snippet": "Bella's adoption started a beautiful friendship.",
+    "story": "Bella was the last of her litter to be adopted, but she found the best home. Her new family describes her as the perfect adventure companion who loves beach trips and camping.",
     "link": "#"
   }
 ]

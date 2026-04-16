@@ -2,25 +2,37 @@
   {
     "title": "Dog Training Basics",
     "image": "dog3.png",
-    "snippet": "Start training early using positive reinforcement and consistency. Always reward good behavior.",
+    "snippet": "Start training early using positive reinforcement and consistency. Always reward good behavior. Dogs learn best when rewarded for good actions rather than punished for bad ones. Keep training sessions short (10-15 minutes) and fun.",
     "link": "#"
   },
   {
     "title": "How to Care for Cats",
     "image": "cat3.jpg",
-    "snippet": "Cats need proper nutrition, a cozy environment, and regular vet checkups to stay healthy and happy.",
+    "snippet": "Cats need proper nutrition, a cozy environment, and regular vet checkups to stay healthy and happy. Provide scratching posts, clean litter boxes, and plenty of playtime to keep your feline friend engaged.",
     "link": "#"
   },
   {
     "title": "Healthy Diet for Pets",
     "image": "dog6.png",
-    "snippet": "A balanced diet with enough protein, water, and exercise keeps your pet strong and active.",
+    "snippet": "A balanced diet with enough protein, water, and exercise keeps your pet strong and active. Avoid table scraps and human foods that can be toxic to pets like chocolate, grapes, and onions.",
     "link": "#"
   },
   {
     "title": "Pet Grooming Tips",
     "image": "dog4.jpg",
-    "snippet": "Brush your pet regularly to prevent tangles and maintain a healthy, shiny coat.",
-    "link":"#"
+    "snippet": "Brush your pet regularly to prevent tangles and maintain a healthy, shiny coat. Regular grooming also helps spot skin issues early and strengthens the bond between you and your pet.",
+    "link": "#"
+  },
+  {
+    "title": "Introducing Pets to Each Other",
+    "image": "cat4.png",
+    "snippet": "When introducing a new pet to existing pets, do it gradually. Start with scent exchanges, then visual contact through a barrier, and finally supervised meetings. Patience is key!",
+    "link": "#"
+  },
+  {
+    "title": "Signs Your Pet Needs a Vet",
+    "image": "dog7.jpg",
+    "snippet": "Watch for changes in eating, drinking, or behavior. Vomiting, lethargy, difficulty breathing, or sudden weight changes are signs that warrant immediate veterinary attention.",
+    "link": "#"
   }
 ]

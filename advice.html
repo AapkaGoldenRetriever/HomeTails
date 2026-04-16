@@ -62,9 +62,6 @@
 
     <!-- Empty State -->
     <p id="emptyState" class="hidden text-brandBrown mt-6 text-center">No advice articles yet. Check back later!</p>
-
-    <!-- More Coming Soon -->
-    <p id="comingSoon" class="mt-6 text-brandBrown text-center hidden">More advice articles coming soon! 🐾</p>
   </main>
 
  <script>
@@ -72,7 +69,6 @@ fetch('advice.json')
   .then(response => response.json())
   .then(data => {
     const grid = document.getElementById('adviceGrid');
-    const comingSoon = document.getElementById('comingSoon');
     const emptyState = document.getElementById('emptyState');
 
     if (!data.length) {
@@ -82,21 +78,14 @@ fetch('advice.json')
 
     grid.innerHTML = data.map(item => `
       <div class="break-inside-avoid bg-white rounded-2xl shadow hover:shadow-lg overflow-hidden transition cursor-pointer">
-        <a href="${item.link}" target="_blank" class="block w-full">
-          <img src="${item.image}" alt="${item.title}" class="w-full rounded-t-2xl object-cover" />
-        </a>
+        <img src="${item.image}" alt="${item.title}" class="w-full rounded-t-2xl object-cover" />
         <div class="p-4">
           <h3 class="text-lg font-semibold text-brandBrownDark mb-2">${item.title}</h3>
-          <p class="text-brandBrown text-sm mb-4">${item.snippet}</p>
-          <a href="${item.link}" target="_blank" class="inline-block px-4 py-2 bg-brandPink text-white rounded-full hover:bg-brandPinkLight transition">Read More</a>
+          <p class="text-brandBrown text-sm">${item.snippet}</p>
         </div>
       </div>
     `).join('');
 
-    // Show "Coming soon" message if fewer than 3
-    if (data.length < 3) {
-      comingSoon.classList.remove('hidden');
-    }
   })
   .catch(err => {
     console.error('Error loading advice:', err);

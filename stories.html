@@ -34,7 +34,6 @@
   </style>
 </head>
 
-</script>
 <body class="text-neutral-800 bg-[#FFFDF9]">
 
   <!-- Navbar -->
@@ -107,8 +106,7 @@ fetch('stories.json')
         <img src="${story.image}" alt="${story.pet}" class="w-full h-60 object-cover rounded-t-2xl" />
         <div class="p-4">
           <h3 class="text-xl font-semibold text-brandBrownDark mb-2">${story.title}</h3>
-          <p class="text-brandBrown text-sm mb-3">${story.snippet}</p>
-          <a href="${story.link}" class="inline-block px-4 py-2 bg-brandPink text-white rounded-full hover:bg-brandPinkLight transition">Read More</a>
+          <p class="text-brandBrown text-sm mb-3">${story.story || story.snippet}</p>
         </div>
       </div>
     `).join('');
